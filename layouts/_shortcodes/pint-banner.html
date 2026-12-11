@@ -1,0 +1,84 @@
+<style>
+.pint-banner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--accent);
+  padding: clamp(1rem, 4vw, 2.5rem);
+  margin: 1.5rem 0 2rem;
+  color: var(--foreground);
+  background: var(--background);
+  box-sizing: border-box;
+}
+.pint-banner .pint-banner-icon {
+  display: block;
+  width: clamp(65px, 17%, 132px);
+  height: auto;
+  flex-shrink: 0;
+  color: var(--accent);
+  max-width: 100%;
+}
+.pint-banner-content { flex: 1; min-width: 0; }
+.pint-banner-wordmark {
+  display: flex;
+  align-items: stretch;
+  gap: .6rem;
+  color: var(--accent);
+}
+.pint-banner-name {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--background);
+  padding: .05em .24em;
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.055em;
+}
+.pint-banner-bars {
+  flex: 1;
+  min-width: 12px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 13px);
+}
+.pint-banner-subtitle {
+  font-size: clamp(1.05rem, 2.8vw, 1.65rem);
+  font-weight: 700;
+  margin-top: .75rem;
+  padding-bottom: .65rem;
+  border-bottom: 3px dotted var(--accent);
+  line-height: 1.35;
+}
+.pint-banner-tagline {
+  color: var(--accent);
+  font-size: .9rem;
+  margin-top: .6rem;
+}
+@media (max-width: 420px) {
+  .pint-banner { flex-direction: column; align-items: stretch; }
+  .pint-banner .pint-banner-icon { width: 76px; align-self: center; }
+}
+</style>
+<section class="pint-banner" aria-label="PinT — Problems in Topology">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80"
+       class="pint-banner-icon" aria-hidden="true" focusable="false"
+       >
+    <path d="M10 20 C9 35 14 43 18 51 C20 58 18 65 21 70 C25 75 43 76 48 70 C54 62 47 51 49 44 C54 35 55 27 54 20 Z"
+          fill="currentColor" fill-opacity=".16"/>
+    <path d="M12 24 Q32 29 52 24 L50 32 Q31 38 14 32 Z" fill="currentColor"/>
+    <path d="M10 20 C9 35 14 43 18 51 C20 58 18 65 21 70 C25 75 43 76 48 70 C54 62 47 51 49 44 C54 35 55 27 54 20"
+          fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 21 C5 16 11 8 18 10 C21 2 32 2 36 8 C43 3 53 7 54 14 C61 15 60 22 54 23 L10 23 Z"
+          fill="#fff2d6" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M47 29 C46 40 34 46 27 55 C20 64 25 69 34 69 C44 69 47 62 42 55 L35 45"
+          fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="currentColor"><circle cx="21" cy="37" r="2.5"/><circle cx="24" cy="44" r="1.7"/><circle cx="20" cy="49" r="1.2"/></g>
+  </svg>
+  <div class="pint-banner-content">
+    <div class="pint-banner-wordmark">
+      <span class="pint-banner-name">PinT</span>
+      <span class="pint-banner-bars" aria-hidden="true"></span>
+    </div>
+    <div class="pint-banner-subtitle">Problems in Topology</div>
+    <div class="pint-banner-tagline">Good mathematics on tap.</div>
+  </div>
+</section>

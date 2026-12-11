@@ -1,7 +1,7 @@
 +++
 title = "Problems in Topology"
 +++
-
+{{< pint-banner >}}
 # Problems in Topology
 
 Welcome to **PinT**, a collection of problems and
