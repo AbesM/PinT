@@ -11,3 +11,5 @@ A place to share mathematics, discuss open problems,
 and exchange ideas.
 
 Good mathematics on tap.
+
+{{< seminar-calendar >}}

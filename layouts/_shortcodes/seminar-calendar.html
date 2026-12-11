@@ -1,0 +1,55 @@
+{{- $page := .Page -}}
+<style>
+.pint-agenda { margin: 2rem 0; color: var(--foreground); font-family: inherit; }
+.pint-agenda .pint-agenda-heading { color: var(--accent); margin: 0 0 .4rem; border: 0; font-size: 1.55rem; line-height: 1.3; }
+.pint-agenda .pint-agenda-subtitle { margin: 0 0 1rem; font-size: .9rem; }
+.pint-agenda .pint-agenda-list { border-top: 3px solid var(--accent); }
+.pint-agenda .pint-session { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.1rem; align-items: start; padding: 1rem 0; border-bottom: 1px dashed var(--accent); }
+.pint-agenda .pint-date { border: 1px solid var(--accent); color: var(--accent); text-align: center; padding: .5rem .25rem; line-height: 1.3; display: block; }
+.pint-agenda .pint-date strong { display: block; font-size: 1.2rem; text-transform: uppercase; }
+.pint-agenda .pint-date small { display: block; font-size: .7rem; letter-spacing: .04em; }
+.pint-agenda .pint-talk-title { color: var(--accent); font-size: 1.05rem; line-height: 1.45; font-weight: bold; overflow-wrap: anywhere; }
+.pint-agenda .pint-host { font-size: .9rem; margin-top: .2rem; overflow-wrap: anywhere; }
+.pint-agenda details { margin: .5rem 0 0; padding: 0; border: 0; background: transparent; }
+.pint-agenda summary { color: var(--accent); cursor: pointer; font-size: .85rem; width: fit-content; }
+.pint-agenda .pint-abstract { padding: .7rem .8rem; border-left: 2px solid var(--accent); margin: .55rem 0 0; overflow-wrap: anywhere; font-size: .9rem; }
+.pint-agenda .pint-abstract p:first-child { margin-top: 0; }
+.pint-agenda .pint-abstract p:last-child { margin-bottom: 0; }
+.pint-agenda .pint-link { display: inline-block; color: var(--accent); margin-top: .5rem; font-size: .85rem; }
+.pint-agenda .pint-pending { font-size: .85rem; opacity: .8; margin-top: .35rem; }
+@media (max-width: 480px) {
+  .pint-agenda .pint-session { grid-template-columns: 4.7rem minmax(0, 1fr); gap: .7rem; }
+  .pint-agenda .pint-date strong { font-size: 1rem; }
+  .pint-agenda .pint-date small { font-size: .62rem; }
+}
+</style>
+<section class="pint-agenda" aria-labelledby="pint-seminar-heading">
+  <h2 class="pint-agenda-heading" id="pint-seminar-heading">&gt; upcoming_seminars</h2>
+  <p class="pint-agenda-subtitle">Every Tuesday // January 2027 onwards</p>
+  <div class="pint-agenda-list">
+    {{ range sort hugo.Data.seminars "date" "asc" }}
+    <article class="pint-session">
+      <time class="pint-date" datetime="{{ .date }}">
+        <strong>{{ time.Format "02 Jan" .date }}</strong>
+        <small>{{ time.Format "Monday" .date | upper }}</small>
+      </time>
+      <div>
+        <div class="pint-talk-title">{{ default "Title to be announced" .title }}</div>
+        <div class="pint-host">Host: {{ default "TBA" .host }}</div>
+        {{ with .abstract }}
+        <details>
+          <summary>[ Abstract ]</summary>
+          <div class="pint-abstract">{{ $page.RenderString (dict "display" "block") . }}</div>
+        </details>
+        {{ end }}
+        {{ with .link }}
+          {{ $url := . }}
+          {{ if not (findRE `^[a-zA-Z][a-zA-Z0-9+.-]*:` $url) }}{{ $url = relURL (strings.TrimPrefix "/" $url) }}{{ end }}
+          <a class="pint-link" href="{{ $url }}">[ More information ]</a>
+        {{ end }}
+        {{ if and (not .abstract) (not .link) }}<div class="pint-pending">Abstract: TBA</div>{{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
