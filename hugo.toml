@@ -1,0 +1,37 @@
+baseURL = "https://abesm.github.io/PinT/"
+languageCode = "en-us"
+title = "PinT — Problems in Topology"
+theme = "terminal"
+
+pagination.pagerSize = 10
+
+[params]
+  contentTypeName = "problems"
+  showMenuItems = 4
+  showLanguageSelector = false
+  fullWidthTheme = false
+  centerTheme = true
+  readingTime = false
+
+  [params.logo]
+    logoText = "PinT"
+
+[[menu.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 1
+
+[[menu.main]]
+  name = "Problems"
+  pageRef = "/problems"
+  weight = 2
+
+[[menu.main]]
+  name = "Seminar"
+  pageRef = "/seminar"
+  weight = 3
+
+[[menu.main]]
+  name = "Contribute"
+  pageRef = "/contribute"
+  weight = 4
