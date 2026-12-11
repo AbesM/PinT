@@ -22,16 +22,7 @@ pagination.pagerSize = 10
   weight = 1
 
 [[menu.main]]
-  name = "Problems"
-  pageRef = "/problems"
-  weight = 2
-
-[[menu.main]]
   name = "Seminar"
   pageRef = "/seminar"
-  weight = 3
+  weight = 2
 
-[[menu.main]]
-  name = "Contribute"
-  pageRef = "/contribute"
-  weight = 4
